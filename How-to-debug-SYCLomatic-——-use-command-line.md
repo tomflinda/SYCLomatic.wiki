@@ -1,4 +1,4 @@
-# Step 1: Create a folder named syclomatic_home, then clone SYCLomatic and create new folders named c2s_install (to put the output executable files) and build (to put the build progress files) in it. The file tree maybe like this:
+Step 1: Create a folder named syclomatic_home, then clone SYCLomatic and create new folders named c2s_install (to put the output executable files) and build (to put the build progress files) in it. The file tree maybe like this:
 
 ```
 syclomatic_home
@@ -7,7 +7,7 @@ syclomatic_home
 |-- SYCLomatic
 ```
 
-# Step 2: Build project:
+Step 2: Build project:
 ```
 cd build
 cmake -G Ninja  -DLOCAL_LIT_TEST=ON -DLLVM_BUILD_EXAMPLES=ON -DLLVM_BUILD_EXAMPLES=ON -DLLVM_ENABLE_TERMINFO=Off -DCMAKE_EXPORT_COMPILE_COMMANDS=ON  -DCMAKE_INSTALL_PREFIX=../c2s_install -DLLVM_ENABLE_PROJECTS="clang" -DCMAKE_BUILD_TYPE=Release  -DLLVM_ENABLE_ASSERTIONS=ON -DLLVM_TARGETS_TO_BUILD="X86;NVPTX" ../SYCLomatic/llvm
