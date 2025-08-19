@@ -162,6 +162,29 @@ Clangd: Fallback Flags
 --cuda-gpu-arch=sm_70
 ```
 
+比如settings.json:
+```
+{
+    // 禁用微软 C/C++ 扩展的功能（避免与 clangd 冲突）
+    "C_Cpp.intelliSenseEngine": "disabled",
+    "C_Cpp.autocomplete": "disabled",
+    "C_Cpp.errorSquiggles": "disabled",
+  
+    // 配置 clangd
+    "clangd.path": "clangd",  // 自动检测路径，若失败则指定绝对路径（如 "/usr/bin/clangd"）
+    "clangd.arguments": [
+      "--compile-commands-dir=${workspaceFolder}/",  // 指向编译数据库目录
+      "--background-index", // 后台索引加速补全
+      "--clang-tidy",  // 启用静态检查
+      "--header-insertion=never",  // 禁止自动插入头文件
+      "--completion-style=detailed",  // 详细补全提示
+      "--query-driver=/export/users/chenweis/clovis_workspace/xmain-clovis/builds/xmainefi2linux_prod/llvm/bin/clang++"  // 使用编译的clang指定编译器路径（帮助解析系统头文件）
+    ]
+  }
+
+```
+
+
 Refer to:
 
 https://github.com/tangjj11/SYCLomatic/wiki/How-to-debug-SYCLomatic-%E2%80%94%E2%80%94-use-VSCode
