@@ -15,7 +15,7 @@ ninja -j80 install-dpct  # install c2s
 ninja -j80 check-clang-dpct # run lit test
 
 ```
-# Step 3: Debug c2s (assume cuda file is in “test” folder):
+Step 3: Debug c2s (assume cuda file is in “test” folder):
 
 ```
 gdb build/bin/c2s
@@ -41,5 +41,8 @@ ninja -j80 check-clang-dpct
 ~/Repo/build_release$ CUDA_PATH=/path/to/cuda-12.x   bash ../run_build_SYCLomatic_release.sh
 
 ```
-
+Run lit test seperately, shown as:
+```
+$ CUDA_PATH=~/lin/cuda-12.8 ./bin/llvm-lit -a -v ~/Repo/SYCLomatic/clang/test/dpct/asm/ld.cu
+```
 
